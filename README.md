@@ -10,12 +10,12 @@ one sentence under 140 characters.
 
 ## The line
 
-> My GPS rerouted me through a wedding, and I was too polite to leave before the vows.
+> I got stuck behind a hearse and it felt rude to overtake.
 
-A stock GPS/traffic delay twisted into something new: the sat-nav does
-not just slow you down, it routes you straight into a ceremony — and
-politeness traps you there until the vows. Surprise on the first read,
-still something a real person walking in late could actually say.
+A stock traffic jam twisted into something new: the car ahead is not
+slow, it is a hearse — and overtaking it feels disrespectful, so the
+latecomer just waits behind it. Surprise on the first read, still
+something a real person walking in late could actually say.
 
 ## Run it
 
@@ -26,7 +26,7 @@ cat /output/entry.txt
 
 `main.ts` needs Node 22+ and nothing else: no dependencies, no
 network, no randomness, no clock. It writes exactly the sentence
-above (84 characters, no trailing newline) to `/output/entry.txt`,
+above (57 characters, no trailing newline) to `/output/entry.txt`,
 byte-identical on every run.
 
 ## Entry

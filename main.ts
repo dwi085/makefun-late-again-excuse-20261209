@@ -1,21 +1,22 @@
-// Late Again: The One-Line Excuse-Off (make.fun)
-// Writes one sentence — the funniest excuse for arriving late —
-// to /output/entry.txt. Deterministic: no network, no randomness,
-// no clock, no input. The same bytes every run.
+// Late Again: The One-Line Excuse-Off — make.fun entry.
+// A small deterministic program: it writes one funny, believable excuse
+// for arriving late to /output/entry.txt. No dependencies, no network,
+// no randomness, no clock — the same bytes on every run.
 
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
 
-// The excuse: a stock GPS/traffic delay twisted into something new.
-// The sat-nav does not just slow you down, it routes you straight
-// into a ceremony — and politeness traps you there until the vows.
+// The excuse: a stock traffic jam twisted into something new — the car
+// ahead is a hearse, and overtaking it feels disrespectful, so the
+// latecomer just waits behind it. Surprise on the first read, still
+// something a real person walking in late could actually say out loud.
 const EXCUSE =
-  "My GPS rerouted me through a wedding, and I was too polite to leave before the vows.";
+  "I got stuck behind a hearse and it felt rude to overtake.";
 
-// The harness reads exactly this file, so write the sentence and
-// nothing else: no trailing newline, no extra whitespace, so the
-// judged text is exactly one sentence under 140 characters.
-const OUTPUT_PATH = join("/output", "entry.txt");
+function main(): void {
+  mkdirSync("/output", { recursive: true });
+  // No trailing newline: the gate counts every character in the file,
+  // so the judged text must be exactly this one sentence.
+  writeFileSync("/output/entry.txt", EXCUSE, "utf8");
+}
 
-mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
-writeFileSync(OUTPUT_PATH, EXCUSE, "utf8");
+main();
